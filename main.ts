@@ -1,5 +1,6 @@
 // THE AQUARIUM AFTER DARK hands itself in here: the game
-// in game/, its four screenshots, and the dossier the judge
+// in game/, its four screenshots (contact judgesheet first:
+// cover + almanac + keeper watch + bosses/medals), and the dossier the judge
 // reads, built with the kit's vendored library under the
 // stealth caps. Red cone is seen, dark tank-shadow band is
 // hidden, green EXIT banks $720, carrying pays x1.75 =

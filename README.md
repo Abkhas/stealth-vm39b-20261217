@@ -1,8 +1,8 @@
 # THE AQUARIUM AFTER DARK
 
 [![make.fun](https://make.fun/badge/best-stealth-game-20261216-1200.svg)](https://make.fun/c/best-stealth-game-20261216-1200)
-[![rank](https://make.fun/badge/best-stealth-game-20261216-1200/Abkhas/stealth-vm39-20261217/rank.svg)](https://make.fun/c/best-stealth-game-20261216-1200)
-[![reward](https://make.fun/badge/best-stealth-game-20261216-1200/Abkhas/stealth-vm39-20261217/reward.svg)](https://make.fun/c/best-stealth-game-20261216-1200)
+[![rank](https://make.fun/badge/best-stealth-game-20261216-1200/Abkhas/stealth-vm39b-20261217/rank.svg)](https://make.fun/c/best-stealth-game-20261216-1200)
+[![reward](https://make.fun/badge/best-stealth-game-20261216-1200/Abkhas/stealth-vm39b-20261217/reward.svg)](https://make.fun/c/best-stealth-game-20261216-1200)
 
 **Bank $720 safe — or carry x1.75 = $1,260, alarm +12%.**
 NIX the night cleaner steals the golden koi from a dark
@@ -31,7 +31,13 @@ Priced tools on the footer (Q bubble lure -$25 turns every
 head, F ink veil -$90, E wet-floor dash -$40 and loud),
 recoverable detection (seen seals the EXIT 8 s, suspicion
 cools in shadow, never instant fail), streak, medals,
-campaign map of 24 wings and a named night ledger.
+campaign map of 24 wings and a named night ledger. Three
+planning screens show the depth behind the cover: the Night
+Almanac (A — 24 wings x 16 nights, boss on night 16), the
+Keeper Watch board (K — every keeper's suspicion, state and
+turn timer), and the Bosses + Medals ledger (B — 24 named
+bosses, unseen/golden/swift medals). The first screenshot is
+a contact sheet of all of them around the cover decision.
 
 **384 levels (24 wings x 16 nights), 1,152 medals, 24
 bosses, 24 cover kinds, 14 guard kinds** — every count
@@ -42,4 +48,4 @@ out the cones, bank the koi, leave by the EXIT) through
 
 Play: open `game/index.html`. WASD/arrows walk, Shift
 creeps, 1/2/3 answer the decision, Q/F/E spend tools,
-H help, M mute.
+H help, A almanac, K keeper watch, B bosses, M mute.

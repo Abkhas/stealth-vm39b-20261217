@@ -2,7 +2,7 @@
 // Same numbers as the cover — the codex never upgrades the
 // fiction beyond what the code actually runs.
 AQUA.HELP_LINES = [
-  'WASD / arrows walk · Shift creeps · M mutes',
+  'WASD / arrows walk · Shift creeps · A almanac · K keeper watch · B bosses',
   'Red cone = seen. Suspicion climbs in it, cools in shadow.',
   'Tank-shadow hides you. The dashed ghost is where it lands in 3.1 s.',
   'NEXT MOVE prints who turns next, and when. Wait for it.',

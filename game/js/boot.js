@@ -1,6 +1,7 @@
-// Boot + frozen screenshot states. ?shot=1..4 renders the
-// exact frames the judge sheet uses: the decision at the
-// koi, seen-and-recovering, carrying in wing two, title.
+// Boot + frozen screenshot states. ?shot=1..8 renders the
+// exact frames the contact judgesheet uses: the decision at
+// the koi, seen-and-recovering, carrying, title, almanac,
+// keeper watch, bosses+medals, help codex.
 AQUA.setupShot = function (n) {
   AQUA.load();
   AQUA.progress.memory = { VERA: true };
@@ -55,6 +56,26 @@ AQUA.setupShot = function (n) {
     level.guards[2].x = 850; level.guards[2].y = 500;
     level.guards[2].angle = -Math.PI / 2;
     AQUA.deciding = false; AQUA.state = 'play';
+  } else if (n === 5) {
+    AQUA.progress.level = 17;
+    AQUA.newNight(17);
+    AQUA.level.seconds = 12;
+    AQUA.state = 'almanac';
+  } else if (n === 6) {
+    AQUA.setupShot(1);
+    const tomo = AQUA.level.guards[1], silas = AQUA.level.guards[2];
+    tomo.route[tomo.wp] = { x: tomo.x + 99, y: tomo.y };
+    silas.route[silas.wp] = { x: silas.x - 76, y: silas.y };
+    AQUA.state = 'watch';
+  } else if (n === 7) {
+    AQUA.progress.streak = 6; AQUA.progress.banked = 4320;
+    AQUA.newNight(16);
+    AQUA.level.seconds = 12;
+    AQUA.state = 'boss';
+  } else if (n === 8) {
+    AQUA.newNight(1);
+    AQUA.level.seconds = 12;
+    AQUA.state = 'help';
   } else {
     AQUA.newNight(1);
     AQUA.level.seconds = 12;
@@ -69,6 +90,10 @@ AQUA.boot = function () {
   if (shot) {
     AQUA.setupShot(parseInt(shot, 10));
     if (AQUA.state === 'title') AQUA.drawTitle(ctx);
+    else if (AQUA.state === 'almanac') AQUA.drawAlmanac(ctx);
+    else if (AQUA.state === 'watch') AQUA.drawWatchBoard(ctx);
+    else if (AQUA.state === 'boss') AQUA.drawBossMedals(ctx);
+    else if (AQUA.state === 'help') AQUA.drawHelp(ctx);
     else AQUA.drawPlay(ctx);
     return;
   }
@@ -84,12 +109,22 @@ AQUA.boot = function () {
       AQUA.level.seconds += dt;
       if (pressed.enter) { AQUA.newNight(AQUA.progress.level); }
       if (pressed.h) AQUA.state = 'help';
+      if (pressed.a) AQUA.state = 'almanac';
+      if (pressed.k) AQUA.state = 'watch';
+      if (pressed.b) AQUA.state = 'boss';
       AQUA.consumePressed();
       AQUA.drawTitle(ctx);
     } else if (AQUA.state === 'help') {
       if (pressed.h || pressed.enter || pressed.escape) AQUA.state = 'title';
       AQUA.consumePressed();
       AQUA.drawHelp(ctx);
+    } else if (['almanac', 'watch', 'boss'].includes(AQUA.state)) {
+      if (pressed.escape || pressed.enter) AQUA.state = 'title';
+      AQUA.consumePressed();
+      if (AQUA.state === 'almanac') AQUA.drawAlmanac(ctx);
+      else if (AQUA.state === 'watch') AQUA.drawWatchBoard(ctx);
+      else if (AQUA.state === 'boss') AQUA.drawBossMedals(ctx);
+      else AQUA.drawTitle(ctx);
     } else if (AQUA.state === 'results') {
       if (pressed.enter) AQUA.newNight(AQUA.progress.level);
       AQUA.consumePressed();
